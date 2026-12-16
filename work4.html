@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Робота 4 — Форми та JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Практична робота №4</h1>
+        <p>Анкета учасника курсу (HTML-форми + JavaScript)</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">🎀 Головна</a></li>
+            <li><a href="practicals.html" class="active">🪜 До путівника практичних</a></li>
+            <li><a href="study.html">📖 Книга знань</a></li>
+            <li><a href="nmt.html">🎯 Підготовка до НМТ</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+        <main>
+            <section class="card card-bow">
+                <form id="myForm" class="styled-form">
+                    <h2>🎀 Реєстрація на курс програмування</h2>
+                    <div>
+                        <label for="fullname">Прізвище та ім'я</label>
+                        <input type="text" id="fullname" placeholder="Наприклад: Коваленко Анна" required>
+                    </div>
+                    <div>
+                        <label for="email">Електронна пошта</label>
+                        <input type="email" id="email" placeholder="example@gmail.com" required>
+                    </div>
+                    <div>
+                        <label for="age">Ваш вік</label>
+                        <input type="number" id="age" min="10" max="99" value="16">
+                    </div>
+                    <div>
+                        <label for="direction">Оберіть напрямок курсу</label>
+                        <select id="direction">
+                            <option value="web">Веб-розробка (HTML/CSS/JS)</option>
+                            <option value="python">Програмування на Python</option>
+                            <option value="design">Веб-дизайн (UI/UX)</option>
+                            <option value="gamedev">Розробка ігор</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="comment">Коментар або побажання</label>
+                        <textarea id="comment" rows="3" placeholder="Напишіть тут свої запитання..."></textarea>
+                    </div>
+                    <div>
+                        <button type="reset" class="btn btn-outline">Скинути</button>
+                        <button type="submit" class="btn">Зареєструватися</button>
+                    </div>
+                    <div id="resultBox" style="display:none; margin-top:15px; padding:14px; background:#ffe5ec; border:1.5px solid #ff8fab; border-radius:12px;"></div>
+                </form>
+                <p style="text-align:center; margin-top:16px;"><a href="practicals.html" class="btn btn-outline">← Назад до путівника</a></p>
+            </section>
+        </main>
+    </div>
+    <footer><p>🎀 © 2026 Миронова Настя, 11-Д клас 🎀</p></footer>
+
+    <script>
+        const form = document.getElementById('myForm');
+        const resultBox = document.getElementById('resultBox');
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const fullname = document.getElementById('fullname').value;
+            const email = document.getElementById('email').value;
+            const age = document.getElementById('age').value;
+            const dir = document.getElementById('direction');
+            const dirText = dir.options[dir.selectedIndex].text;
+            const comment = document.getElementById('comment').value || 'Немає';
+            resultBox.style.display = 'block';
+            resultBox.innerHTML = `
+                <h3>✅ Заявку прийнято!</h3>
+                <p><strong>Учасник:</strong> ${fullname} (${age} р.)</p>
+                <p><strong>Пошта:</strong> ${email}</p>
+                <p><strong>Напрямок:</strong> ${dirText}</p>
+                <p><strong>Коментар:</strong> ${comment}</p>
+            `;
+        });
+        form.addEventListener('reset', () => resultBox.style.display = 'none');
+    </script>
+</body>
+</html>
